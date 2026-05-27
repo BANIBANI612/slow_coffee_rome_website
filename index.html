@@ -1,0 +1,744 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --cream: #FAF7F2;
+    --espresso: #2C1A0E;
+    --warm-brown: #7B4F2E;
+    --terracotta: #C1714F;
+    --sage: #8A9E7A;
+    --gold: #C9A84C;
+    --light-border: rgba(44,26,14,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .site {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--espresso);
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: var(--espresso);
+    color: var(--cream);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(193,113,79,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.12) 0%, transparent 55%);
+  }
+
+  .hero-content { position: relative; }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+
+  .logo-line {
+    width: 40px;
+    height: 0.5px;
+    background: rgba(250,247,242,0.35);
+  }
+
+  .logo-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.55);
+    margin-bottom: 1.8rem;
+    font-weight: 300;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-size: 13px;
+    color: rgba(250,247,242,0.65);
+    margin-bottom: 2rem;
+  }
+
+  .hero-meta span { display: flex; align-items: center; gap: 5px; }
+  .hero-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(250,247,242,0.3); }
+
+  .stars { color: var(--gold); font-size: 14px; letter-spacing: 1px; }
+
+  .address-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(250,247,242,0.08);
+    border: 0.5px solid rgba(250,247,242,0.2);
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 12px;
+    color: rgba(250,247,242,0.7);
+    letter-spacing: 0.5px;
+  }
+
+  .nav {
+    background: rgba(250,247,242,0.96);
+    border-bottom: 0.5px solid var(--light-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    padding: 1rem 1.5rem;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(44,26,14,0.45);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .tab:hover { color: var(--warm-brown); }
+  .tab.active { color: var(--espresso); border-bottom-color: var(--terracotta); font-weight: 500; }
+
+  .section { display: none; padding: 2.5rem 2rem 3rem; max-width: 680px; margin: 0 auto; }
+  .section.visible { display: block; }
+
+  .section-header { margin-bottom: 2rem; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--espresso);
+  }
+
+  .section-title em { font-style: italic; color: var(--warm-brown); }
+
+  .section-desc {
+    font-size: 15px;
+    color: rgba(44,26,14,0.6);
+    line-height: 1.7;
+    margin-top: 0.7rem;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 36px;
+    height: 1px;
+    background: var(--terracotta);
+    margin: 1rem 0;
+    opacity: 0.5;
+  }
+
+  .menu-grid { display: grid; gap: 1px; background: var(--light-border); border: 0.5px solid var(--light-border); border-radius: 12px; overflow: hidden; }
+
+  .menu-item {
+    background: #FFFDF9;
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: background 0.15s;
+  }
+
+  .menu-item:hover { background: #FFF8F0; }
+
+  .item-info { flex: 1; }
+
+  .item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--espresso);
+    margin-bottom: 3px;
+  }
+
+  .item-desc {
+    font-size: 12.5px;
+    color: rgba(44,26,14,0.5);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .item-price {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--warm-brown);
+    white-space: nowrap;
+  }
+
+  .item-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-weight: 500;
+    margin-left: 6px;
+  }
+
+  .badge-new { background: #FFF0E8; color: #C1714F; }
+  .badge-pop { background: #F0F4EB; color: #5A7A47; }
+
+  .feature-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .feature-card {
+    background: #FFFDF9;
+    border: 0.5px solid var(--light-border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .feature-icon {
+    font-size: 22px;
+    color: var(--terracotta);
+    margin-bottom: 6px;
+  }
+
+  .feature-label {
+    font-size: 12px;
+    color: rgba(44,26,14,0.55);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .feature-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--espresso);
+    margin-top: 2px;
+  }
+
+  .specials-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .special-card {
+    background: var(--espresso);
+    border-radius: 12px;
+    padding: 1.3rem;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .special-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+  }
+
+  .special-card.light-card {
+    background: #FFF0E6;
+    color: var(--espresso);
+  }
+
+  .special-card.light-card::after { background: rgba(193,113,79,0.1); }
+
+  .special-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 6px;
+  }
+
+  .special-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .special-detail {
+    font-size: 12px;
+    opacity: 0.6;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .special-price {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--gold);
+  }
+
+  .light-card .special-price { color: var(--warm-brown); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-card {
+    background: #FFFDF9;
+    border: 0.5px solid var(--light-border);
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+
+  .info-card-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 6px;
+  }
+
+  .info-card-value {
+    font-size: 14px;
+    color: var(--espresso);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .review-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .review-card {
+    background: #FFFDF9;
+    border: 0.5px solid var(--light-border);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+  }
+
+  .review-stars { color: var(--gold); font-size: 13px; margin-bottom: 6px; }
+  .review-text { font-size: 14px; color: rgba(44,26,14,0.7); line-height: 1.65; font-weight: 300; font-family: 'Playfair Display', serif; font-style: italic; }
+  .review-author { font-size: 12px; color: rgba(44,26,14,0.4); margin-top: 8px; font-family: 'DM Sans', sans-serif; font-style: normal; }
+
+  .footer {
+    background: var(--espresso);
+    color: rgba(250,247,242,0.5);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .footer span { color: var(--gold); }
+</style>
+
+<div class="site">
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="logo-row">
+        <div class="logo-line"></div>
+        <div class="logo-tag">Roma · Since 2022</div>
+        <div class="logo-line"></div>
+      </div>
+      <h1><em>Slow</em></h1>
+      <p class="hero-sub">Specialty Coffee & Pastry Lab</p>
+      <div class="hero-meta">
+        <span><span class="stars">★★★★★</span> &nbsp;4.5</span>
+        <span class="dot"></span>
+        <span>439 recensioni</span>
+        <span class="dot"></span>
+        <span>1–10 €</span>
+      </div>
+      <div class="address-pill">
+        <i class="ti ti-map-pin" aria-hidden="true" style="font-size:14px; color: var(--gold);"></i>
+        Corso Vittorio Emanuele II, 73 — Roma
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav" role="navigation" aria-label="Menu sections">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('breakfast', this)">Colazione</button>
+      <button class="tab" onclick="showTab('coffee', this)">Caffè</button>
+      <button class="tab" onclick="showTab('pastry', this)">Pasticceria</button>
+      <button class="tab" onclick="showTab('brunch', this)">Brunch</button>
+      <button class="tab" onclick="showTab('about', this)">Il Locale</button>
+    </div>
+  </nav>
+
+  <section id="breakfast" class="section visible">
+    <div class="section-header">
+      <p class="section-eyebrow">Ogni mattina</p>
+      <h2 class="section-title">La <em>colazione</em> perfetta</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Inizia la giornata con calma. Aperto tutti i giorni dalle 8:00.</p>
+    </div>
+
+    <div class="feature-strip">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="ti ti-clock" aria-hidden="true"></i></div>
+        <div class="feature-value">8:00 – 20:00</div>
+        <div class="feature-label">Ogni giorno</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="ti ti-sun" aria-hidden="true"></i></div>
+        <div class="feature-value">Colazione</div>
+        <div class="feature-label">Tutto il giorno</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="ti ti-heart" aria-hidden="true"></i></div>
+        <div class="feature-value">1 – 10 €</div>
+        <div class="feature-label">Prezzi onesti</div>
+      </div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Cornetto al burro <span class="item-badge badge-pop">★ Cult</span></div>
+          <div class="item-desc">Sfogliato, burroso, croccante fuori e morbido dentro</div>
+        </div>
+        <div class="item-price">2.50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Cornetto alla crema</div>
+          <div class="item-desc">Crema pasticcera alla vaniglia, impasto artigianale</div>
+        </div>
+        <div class="item-price">3.00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Brioche con gelato</div>
+          <div class="item-desc">Colazione siciliana, soffice e fresca</div>
+        </div>
+        <div class="item-price">4.50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Toast con ricotta e miele <span class="item-badge badge-new">Nuovo</span></div>
+          <div class="item-desc">Pane di segale, ricotta fresca, miele di castagno</div>
+        </div>
+        <div class="item-price">5.00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Yogurt con granola e frutti di bosco</div>
+          <div class="item-desc">Yogurt greco, granola homemade, frutti di bosco freschi</div>
+        </div>
+        <div class="item-price">5.50 €</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coffee" class="section">
+    <div class="section-header">
+      <p class="section-eyebrow">Specialty Coffee</p>
+      <h2 class="section-title">Il <em>caffè</em> come arte</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Single origin, metodi alternativi, estratti con cura artigianale. Non il solito espresso romano.</p>
+    </div>
+
+    <div class="specials-row">
+      <div class="special-card">
+        <div class="special-eyebrow">In evidenza</div>
+        <div class="special-name">Ethiopian Single Origin</div>
+        <div class="special-detail">Leggero, fruttato, note di cioccolato e frutti rossi</div>
+        <div class="special-price">3.50 €</div>
+      </div>
+      <div class="special-card light-card">
+        <div class="special-eyebrow">Classico</div>
+        <div class="special-name">Cortado Perfetto</div>
+        <div class="special-detail">Latte vellutato, equilibrio perfetto, milk texture senza difetti</div>
+        <div class="special-price">3.00 €</div>
+      </div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Espresso</div>
+          <div class="item-desc">Blend artigianale, estratto in 27 secondi</div>
+        </div>
+        <div class="item-price">1.50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Cappuccino <span class="item-badge badge-pop">★ Top</span></div>
+          <div class="item-desc">Latte intero, microfoam perfetta, latte art inclusa</div>
+        </div>
+        <div class="item-price">2.50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Flat White</div>
+          <div class="item-desc">Doppio ristretto, latte cremoso, formato australiano</div>
+        </div>
+        <div class="item-price">3.00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Pour Over <span class="item-badge badge-new">Specialty</span></div>
+          <div class="item-desc">Filtro manuale, single origin a rotazione settimanale</div>
+        </div>
+        <div class="item-price">4.50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Cold Brew</div>
+          <div class="item-desc">Infusione a freddo 18 ore, servito sul ghiaccio</div>
+        </div>
+        <div class="item-price">4.00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Matcha Latte</div>
+          <div class="item-desc">Matcha cerimoniale giapponese, latte d'avena o intero</div>
+        </div>
+        <div class="item-price">4.50 €</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pastry" class="section">
+    <div class="section-header">
+      <p class="section-eyebrow">Pasticceria Artigianale</p>
+      <h2 class="section-title">Dolci <em>fatti con amore</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Ogni settimana una creazione speciale. Ingredienti selezionati, combinazioni inaspettate.</p>
+    </div>
+
+    <div class="specials-row">
+      <div class="special-card">
+        <div class="special-eyebrow">Speciale settimana</div>
+        <div class="special-name">Frangipane Lampone & Cioccolato Bianco</div>
+        <div class="special-detail">Ganache, zucchero cristallizzato, arachidi croccanti</div>
+        <div class="special-price">5.00 €</div>
+      </div>
+      <div class="special-card light-card">
+        <div class="special-eyebrow">Must Try</div>
+        <div class="special-name">Pain au Chocolat</div>
+        <div class="special-detail">Sfogliato, cioccolato fondente al 70%, burro AOP</div>
+        <div class="special-price">3.50 €</div>
+      </div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Croissant alla crema <span class="item-badge badge-pop">★ Best</span></div>
+          <div class="item-desc">Crème anglaise, sfogliatura a 27 strati</div>
+        </div>
+        <div class="item-price">3.50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Tarte au citron</div>
+          <div class="item-desc">Pasta frolla, crema al limone, meringa italiana</div>
+        </div>
+        <div class="item-price">4.50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Madeleine al burro</div>
+          <div class="item-desc">Classica francese, soffice e profumata</div>
+        </div>
+        <div class="item-price">2.00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Torta della nonna <span class="item-badge badge-new">Stagionale</span></div>
+          <div class="item-desc">Pasta frolla, crema, pinoli tostati</div>
+        </div>
+        <div class="item-price">5.00 €</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brunch" class="section">
+    <div class="section-header">
+      <p class="section-eyebrow">Weekend</p>
+      <h2 class="section-title"><em>Brunch</em> all'italiana</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Sabato e domenica un momento speciale. Prenditi tutto il tempo che vuoi — siamo Slow per una ragione.</p>
+    </div>
+
+    <div class="specials-row">
+      <div class="special-card">
+        <div class="special-eyebrow">Il completo</div>
+        <div class="special-name">Slow Brunch Box</div>
+        <div class="special-detail">Cornetto, uova, toast, frutta, caffè a scelta</div>
+        <div class="special-price">12.00 €</div>
+      </div>
+      <div class="special-card light-card">
+        <div class="special-eyebrow">Leggero</div>
+        <div class="special-name">Dolce & Salato</div>
+        <div class="special-detail">2 pasticcini + avocado toast + bevanda</div>
+        <div class="special-price">9.00 €</div>
+      </div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Avocado Toast <span class="item-badge badge-pop">★ Viral</span></div>
+          <div class="item-desc">Pane a lievitazione naturale, avocado, uovo in camicia, limone</div>
+        </div>
+        <div class="item-price">7.50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Uova Strapazzate al tartufo</div>
+          <div class="item-desc">Uova fresche, olio al tartufo, pane tostato, erba cipollina</div>
+        </div>
+        <div class="item-price">8.50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Pancakes con sciroppo d'acero</div>
+          <div class="item-desc">Impasto soffice, frutti di bosco, burro fuso, sciroppo</div>
+        </div>
+        <div class="item-price">7.00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Bowl proteica <span class="item-badge badge-new">Healthy</span></div>
+          <div class="item-desc">Quinoa, uova sode, verdure arrostite, tahini al limone</div>
+        </div>
+        <div class="item-price">9.00 €</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="section-header">
+      <p class="section-eyebrow">Il Locale</p>
+      <h2 class="section-title">La nostra <em>storia</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Nel cuore di Roma, dove il tempo rallenta e il caffè si assapora sorso dopo sorso.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-label"><i class="ti ti-clock" aria-hidden="true" style="font-size:13px; margin-right:4px;"></i>Orari</div>
+        <div class="info-card-value">Lun – Dom<br>8:00 – 20:00</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label"><i class="ti ti-coin" aria-hidden="true" style="font-size:13px; margin-right:4px;"></i>Prezzo medio</div>
+        <div class="info-card-value">1 – 10 €<br>per persona</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label"><i class="ti ti-map-pin" aria-hidden="true" style="font-size:13px; margin-right:4px;"></i>Indirizzo</div>
+        <div class="info-card-value">Corso Vittorio<br>Emanuele II, 73</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label"><i class="ti ti-star" aria-hidden="true" style="font-size:13px; margin-right:4px;"></i>Valutazione</div>
+        <div class="info-card-value">4.5 / 5 ★<br>439 recensioni</div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top: 1.5rem; margin-bottom: 1rem;">
+      <p class="section-eyebrow">Cosa dicono di noi</p>
+    </div>
+
+    <div class="review-list">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Un vero gioiello. Il cortado con Ethiopian single origin era sorprendentemente cioccolatoso, il latte aveva una texture vellutata perfetta."</div>
+        <div class="review-author">— Chris B., visitatore</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Il cappuccino e il pain au chocolat erano eccezionali. Il servizio — tutti accoglienti, gentili, disponibili. Un posto speciale nel cuore di Roma."</div>
+        <div class="review-author">— Visitatrice, Roma</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">"Il servizio è lento — ma è nel nome. Ti fa rallentare e godere la vita. Molto italiano, se volete la mia opinione."</div>
+        <div class="review-author">— Jenni C., turista</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2025 <span>Slow</span> — Specialty Coffee & Pastry Lab — Roma
+  </footer>
+
+</div>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('visible');
+    btn.classList.add('active');
+  }
+</script>
